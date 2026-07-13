@@ -1,5 +1,6 @@
 package com.example.weather_tales.controller;
 
+import com.example.weather_tales.DTO.openweather.OpenWeatherResponse;
 import com.example.weather_tales.model.WeatherObservation;
 import com.example.weather_tales.service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +17,7 @@ public class WeatherController {
 
     @GetMapping()
     public List<WeatherObservation> getWeatherObservation() {
+
         return weatherService.getWeather();
     }
 
@@ -31,6 +33,13 @@ public class WeatherController {
         final var detail = weatherService.getWeatherById(id);
 
         return detail;
+    }
+
+    @GetMapping("/observation/{city}")
+    public OpenWeatherResponse getOpenWeatherResponse(@PathVariable String city) {
+        final var response = weatherService.getOpenWeatherResponse(city);
+
+        return response;
     }
 
     @Autowired

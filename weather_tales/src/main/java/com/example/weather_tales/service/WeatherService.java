@@ -1,5 +1,7 @@
 package com.example.weather_tales.service;
 
+import com.example.weather_tales.DTO.openweather.OpenWeatherResponse;
+import com.example.weather_tales.WeatherClient;
 import com.example.weather_tales.model.WeatherObservation;
 import com.example.weather_tales.repository.WeatherObservationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +14,9 @@ public class WeatherService {
 
     @Autowired
     private WeatherObservationRepository mongoRepository;
+
+    @Autowired
+    private WeatherClient weatherClient;
 
     /**
      * Gets weather observations.
@@ -47,6 +52,17 @@ public class WeatherService {
         final var weather = mongoRepository.save(weatherObservation);
 
         return weather;
+    }
+
+    /**
+     * Gets response from 3 party API for current weather for the specified city.
+     *
+     * @param city The city for which the current weather is to be read.
+     *
+     * @return
+     */
+    public OpenWeatherResponse getOpenWeatherResponse(String city) {
+       return weatherClient.getCurrentWeather(city);
     }
 
 }
