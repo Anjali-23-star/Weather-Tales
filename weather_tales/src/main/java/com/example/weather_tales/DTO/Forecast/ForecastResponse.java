@@ -23,8 +23,6 @@ public class ForecastResponse {
 
     private double humidity;
 
-    private String insight;
-
     private double pressure;
 
     private double windSpeed;
@@ -35,5 +33,10 @@ public class ForecastResponse {
 
     private String weatherCondition;
 
+    private String weatherExplanation;
+
+    private String weatherSuggestion;
+
+    private String scienceFact;
 }
 
